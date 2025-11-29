@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Create Link</title></head>
+<body>
+<h2>Create one-time link</h2>
+<button id="createBtn">Generate Link</button>
+<p id="linkArea"></p>
+<script>
+document.getElementById('createBtn').onclick = async () => {
+ const res = await fetch('/create', {method:'POST'});
+ const j = await res.json();
+ document.getElementById('linkArea').innerText = j.link;
+}
+</script>
+</body>
+</html>

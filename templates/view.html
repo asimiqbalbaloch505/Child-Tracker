@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Latest Report</title></head>
+<body>
+<h2>Latest Report</h2>
+<p>Reported at: {{ report['reported_at'] }}</p>
+<p>Latitude: {{ report['lat'] }}, Longitude: {{ report['lon'] }}, Accuracy (m): {{ report['accuracy'] }}</p>
+{% if report['photo_path'] %}
+ <p>Photo:</p>
+ <!-- This block will exist but will not display anything since photo_path will be NULL -->
+ <img src="/uploads/{{ report['photo_path'].split('/')[-1] }}" style="max-width:300px;">
+{% endif %}
+<!-- Link to Google Maps -->
+<p><a href="http://maps.google.com/?q={{ report['lat'] }},{{ report['lon'] }}" target="_blank">Open in Google Maps</a></p>
+</body>
+</html>
